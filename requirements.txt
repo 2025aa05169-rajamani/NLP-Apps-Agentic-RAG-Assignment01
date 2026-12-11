@@ -1,0 +1,23 @@
+# Pre-installed on VM (do not reinstall): torch, numpy, pandas, opencv-python, matplotlib, scikit-learn
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart
+sse-starlette
+pydantic>=2.6
+pydantic-settings>=2.2
+streamlit>=1.32
+requests
+sseclient-py
+langgraph>=0.2
+langchain-core>=0.2
+chromadb>=0.5
+sentence-transformers>=2.7
+transformers>=4.40
+accelerate
+pypdf
+pdfplumber
+pytesseract
+Pillow
+duckduckgo-search>=6.0
+reportlab
+pytest
