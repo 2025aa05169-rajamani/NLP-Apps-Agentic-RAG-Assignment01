@@ -29,6 +29,7 @@ class State(TypedDict, total=False):
     final: str
     steps: list        # steps emitted by the latest node (streamed then cleared)
     used: list         # tools already called
+    seen_chunks: list  # chunk ids already shown to the model
     last_low: bool     # last vector_search was low confidence
     cites: list        # "[source:page]" strings seen in retrieved chunks
 
@@ -36,12 +37,18 @@ class State(TypedDict, total=False):
 def _parse(raw: str) -> dict:
     m = re.search(r"\{.*\}", raw, re.S)
     try:
-        return json.loads(m.group(0)) if m else {}
+        parsed = json.loads(m.group(0)) if m else {}
     except json.JSONDecodeError:
         return {}
+    return parsed if isinstance(parsed, dict) else {}
 
 
-_MATH_RE = re.compile(r"\d+\s*(%|[-+*/])\s*\d+|\b(calculate|growth|ratio|percent|p/e|margin|difference)\b", re.I)
+_EXPRESSION_RE = re.compile(r"(?<![\w.])[\d,.\s()+\-*/%]{3,}(?![\w.])")
+_TIME_SENSITIVE_RE = re.compile(r"\b(latest|today|currently|current|most recent|right now)\b", re.I)
+_COMPOUND_RE = re.compile(
+    r"\b(compare|comparison|versus|vs\.?|both|each|and|as well as)\b|[?].*[?]|;",
+    re.I,
+)
 
 
 def compact_scratch(scratch: list, budget: int) -> list:
@@ -49,7 +56,8 @@ def compact_scratch(scratch: list, budget: int) -> list:
     out = [dict(m) for m in scratch]
     obs_idx = [i for i, m in enumerate(out) if m["content"].startswith("Observation:")]
     for i in obs_idx[:-2]:
-        out[i]["content"] = out[i]["content"][:300] + " …[truncated]"
+        summary = " ".join(out[i]["content"].split())
+        out[i]["content"] = "Observation summary: " + summary[:260] + " …[compacted]"
     total = sum(len(m["content"]) for m in out)
     for i in obs_idx:  # still too long: shrink further, oldest first
         if total <= budget:
@@ -60,23 +68,106 @@ def compact_scratch(scratch: list, budget: int) -> list:
     return out
 
 
+def _expression_from_question(question: str) -> str | None:
+    percent_of = re.search(
+        r"(\d[\d,]*(?:\.\d+)?)\s*%\s*(?:of|times)\s*\$?(\d[\d,]*(?:\.\d+)?)",
+        question,
+        re.I,
+    )
+    if percent_of:
+        return f"({percent_of.group(1).replace(',', '')}/100)*{percent_of.group(2).replace(',', '')}"
+
+    ratio = re.search(
+        r"\b(?:ratio|p/e(?:\s+ratio)?)\b.{0,40}?\b(?:of|is|equals?)\s+"
+        r"\$?([\d,]+(?:\.\d+)?)\s+(?:to|and)\s+\$?([\d,]+(?:\.\d+)?)",
+        question,
+        re.I,
+    )
+    if ratio:
+        numerator, denominator = (value.replace(",", "") for value in ratio.groups())
+        return f"{numerator}/{denominator}"
+
+    growth = re.search(
+        r"\b(?:growth|increase|change|difference|percent(?:age)? change)\b"
+        r".{0,40}?\bfrom\s+\$?([\d,]+(?:\.\d+)?)\s+to\s+\$?([\d,]+(?:\.\d+)?)",
+        question,
+        re.I,
+    )
+    if growth:
+        old, new = (value.replace(",", "") for value in growth.groups())
+        return f"(({new}-{old})/{old})*100"
+
+    for match in _EXPRESSION_RE.finditer(question):
+        candidate = match.group().replace(",", "").strip()
+        if not re.search(r"\d", candidate) or not re.search(r"[+\-*/%]", candidate):
+            continue
+        if any(character.isalpha() for character in candidate):
+            continue
+        return candidate
+    return None
+
+
+def _file_type_hints(question: str, selected: list | None) -> list[str] | None:
+    if selected:
+        return list(dict.fromkeys(getattr(item, "value", item) for item in selected))
+    q = question.lower()
+    if re.search(r"\b(pdf|10-k|10-q)\b", q):
+        return ["pdf_long", "pdf_short"]
+    if re.search(r"\b(image|picture|screenshot|chart|photo)\b", q):
+        return ["image"]
+    if re.search(r"\b(txt|text file|faq|article|notes)\b", q):
+        return ["txt"]
+    return None
+
+
 def heuristic_route(s: dict, tools) -> dict:
-    """Deterministic fallback when the LLM output is unusable."""
-    used, q = s.get("used", []), s["question"]
-    if "vector_search" not in used and "vector_search" in tools:
-        return {"thought": "Heuristic: search local documents first.", "action": "vector_search",
-                "action_input": {"query": q}}
+    """Choose a deterministic tool when the model response cannot be parsed."""
+    used, q = set(s.get("used", [])), s["question"]
     if s.get("last_low") and "web_search" not in used and "web_search" in tools:
         return {"thought": "Heuristic: low retrieval score, falling back to web.",
                 "action": "web_search", "action_input": {"query": q}}
+    if _TIME_SENSITIVE_RE.search(q) and "web_search" not in used and "web_search" in tools:
+        return {"thought": "Heuristic: time-sensitive question requires current web results.",
+                "action": "web_search", "action_input": {"query": q}}
+    if _COMPOUND_RE.search(q) and "decompose_query" not in used and "decompose_query" in tools:
+        return {"thought": "Heuristic: split the compound question into sub-questions.",
+                "action": "decompose_query", "action_input": {"question": q}}
+    expression = _expression_from_question(q)
+    if expression and "calculator" not in used and "calculator" in tools:
+        return {"thought": "Heuristic: evaluate the arithmetic expression safely.",
+                "action": "calculator", "action_input": {"expression": expression}}
+    if "vector_search" not in used and "vector_search" in tools:
+        args = {"query": q}
+        file_types = _file_type_hints(q, s.get("file_types"))
+        if file_types:
+            args["file_types"] = file_types
+        return {"thought": "Heuristic: search local documents first.",
+                "action": "vector_search", "action_input": args}
     return {}
 
 
 def _with_citations(answer: str, cites: list) -> str:
-    """Verification pass: ensure the answer carries [source:page] citations."""
-    if re.search(r"\[[^\[\]]+:[^\[\]]+\]", answer) or not cites:
-        return answer
-    return answer + "\n\nSources: " + " ".join(dict.fromkeys(cites[:4]))
+    """Keep only citations that match a retrieved source and append verified sources."""
+    verified = list(dict.fromkeys(cites))
+    allowed = set(verified)
+    pattern = re.compile(r"\[([^\[\]]+)\]")
+    removed = False
+
+    def check(match: re.Match) -> str:
+        nonlocal removed
+        citation = match.group(0)
+        if ":" in match.group(1) and citation not in allowed:
+            removed = True
+            return ""
+        return citation
+
+    answer = pattern.sub(check, answer).strip()
+    has_verified_citation = any(citation in answer for citation in verified)
+    if not has_verified_citation and verified:
+        answer = f"{answer}\n\nSources: {' '.join(verified[:4])}".strip()
+    if removed:
+        answer = f"{answer}\n\n(Note: unverified citations were removed.)".strip()
+    return answer
 
 
 class AgentRunner:
@@ -96,24 +187,30 @@ class AgentRunner:
                 {"role": "user", "content": s["question"]}] + \
             compact_scratch(s["scratch"], settings.context_budget_chars)
         d: dict = {}
-        for attempt in range(settings.parse_retries + 1):
+        valid = False
+        for _ in range(settings.parse_retries + 1):
             d = _parse(self.llm.generate(msgs, max_new_tokens=400))
-            if "final_answer" in d or d.get("action") in self.tools:
+            valid = (
+                (isinstance(d.get("final_answer"), str) and bool(d["final_answer"].strip()))
+                or (isinstance(d.get("action"), str) and d.get("action") in self.tools
+                    and isinstance(d.get("action_input", {}), dict))
+            )
+            if valid:
                 break
             msgs = msgs + [{"role": "user", "content": "Invalid. Reply with ONLY valid JSON in the required format."}]
-        else:
+        if not valid:
             d = heuristic_route(s, self.tools) or d
-        # deterministic overrides: low retrieval -> web; math question never searched -> hint
+        # A low-confidence local search should not be repeated when web search is available.
         if (s.get("last_low") and "web_search" not in s.get("used", []) and "web_search" in self.tools
                 and d.get("action") == "vector_search"):
             d = {"thought": "Low retrieval score; using web fallback.", "action": "web_search",
                  "action_input": {"query": s["question"]}}
         ms = (time.time() - t0) * 1000
         steps = [("thought", d.get("thought", ""), None, ms)]
-        out: State = {"iteration": s["iteration"] + 1, "pending": d}
-        if "final_answer" in d:
-            out["final"] = _with_citations(str(d["final_answer"]), s.get("cites", []))
-        elif d.get("action") not in self.tools:
+        out: State = {"pending": d}
+        if isinstance(d.get("final_answer"), str) and d["final_answer"].strip():
+            out["final"] = _with_citations(d["final_answer"], s.get("cites", []))
+        elif not isinstance(d.get("action"), str) or d["action"] not in self.tools:
             last_obs = next((m["content"] for m in reversed(s["scratch"])
                              if m["content"].startswith("Observation:")), "")
             out["final"] = _with_citations(
@@ -149,16 +246,32 @@ class AgentRunner:
             from app.schemas import ToolResult
             res = ToolResult(ok=False, output=f"ERROR: {e}")
         ms = (time.time() - t0) * 1000
-        obs = res.output[:6000]
+        chunks = res.chunks
+        seen_chunks = set(s.get("seen_chunks", []))
+        if d["action"] == "vector_search":
+            chunks = [chunk for chunk in chunks if chunk.chunk_id not in seen_chunks]
+            if len(chunks) != len(res.chunks):
+                obs = "\n".join(
+                    f"[{chunk.source}:{chunk.page}] (score={chunk.score:.2f}) {chunk.text[:350]}"
+                    for chunk in chunks
+                ) or "No new results; matching chunks were already seen."
+            else:
+                obs = res.output
+        else:
+            obs = res.output
+        obs = obs[:6000]
         if res.low_confidence:
             obs += "\n(Low retrieval confidence: consider web_search.)"
-        cites = list(s.get("cites", [])) + [f"[{c.source}:{c.page}]" for c in res.chunks]
+        cites = list(s.get("cites", [])) + [f"[{c.source}:{c.page}]" for c in chunks]
         scratch = s["scratch"] + [
             {"role": "assistant", "content": json.dumps(d)},
             {"role": "user", "content": f"Observation: {obs}"}]
-        return {"scratch": scratch, "used": list(s.get("used", [])) + [d["action"]],
+        return {"scratch": scratch, "iteration": s["iteration"] + 1,
+                "used": list(s.get("used", [])) + [d["action"]],
                 "last_low": bool(res.low_confidence) if d["action"] == "vector_search" else s.get("last_low", False),
-                "cites": cites, "steps": [("observation", obs, d["action"], ms, res.chunks)]}
+                "cites": cites,
+                "seen_chunks": list(seen_chunks | {chunk.chunk_id for chunk in chunks}),
+                "steps": [("observation", obs, d["action"], ms, chunks)]}
 
     def _force_finish(self, s: State) -> State:
         msgs = compact_scratch(s["scratch"], settings.context_budget_chars)
@@ -193,7 +306,7 @@ class AgentRunner:
         init: State = {"question": req.question,
                        "file_types": [f.value for f in req.file_types] if req.file_types else None,
                        "scratch": [], "iteration": 0,
-                       "max_iter": req.max_iterations or settings.max_iterations}
+                       "max_iter": min(req.max_iterations or settings.max_iterations, 6)}
         idx = 0
         final = ""
         try:

@@ -39,9 +39,15 @@ class ChromaStore:
         return len(chunks)
 
     def search(self, query: str, k: int = 4, file_types: Optional[list[FileType]] = None,
-               filters: Optional[dict] = None, mmr_lambda: float = 0.7,
+               filters: Optional[dict] = None, mmr_lambda: float = 0.5,
                threshold: Optional[float] = None) -> list[RetrievedChunk]:
         """Fetch 3*k candidates, drop below-threshold, MMR rerank, dedupe by text."""
+        if not query.strip():
+            return []
+        if k < 1:
+            raise ValueError("k must be at least 1")
+        if not 0 <= mmr_lambda <= 1:
+            raise ValueError("mmr_lambda must be between 0 and 1")
         clauses = []
         if file_types:
             clauses.append({"file_type": {"$in": [f.value for f in file_types]}})

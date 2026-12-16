@@ -1,13 +1,15 @@
 """Multi-format ingestion. Owner: Dev A."""
 import hashlib
+import logging
 from pathlib import Path
 
 from app.ingestion.chunking import split_text
-from app.ingestion.ocr import caption, ocr_text
+from app.ingestion.ocr import caption, ocr_blocks
 from app.schemas import Chunk, FileType, IngestReport
 
 LONG_PDF_PAGES = 15  # >= this many pages => long PDF
 IMG_EXT = {".png", ".jpg", ".jpeg"}
+logger = logging.getLogger(__name__)
 
 
 def _cid(source: str, i: int, text: str) -> str:
@@ -35,11 +37,22 @@ def load_file(path: Path) -> list[Chunk]:
         for i, c in enumerate(split_text(txt, "txt")):
             chunks.append(Chunk(chunk_id=_cid(name, i, c), text=c, source=name, file_type=FileType.TXT))
     elif ext in IMG_EXT:
-        parts = [("ocr", ocr_text(str(path))), ("caption", caption(str(path)))]
-        for kind, txt in parts:
-            for i, c in enumerate(split_text(txt, "image") if txt.strip() else []):
-                chunks.append(Chunk(chunk_id=_cid(name + kind, i, c), text=c, source=name,
-                                    file_type=FileType.IMAGE, extra={"kind": kind}))
+        blocks = ocr_blocks(str(path))
+        try:
+            image_caption = caption(str(path))
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+            logger.warning("BLIP captioning failed for %s; retaining OCR text: %s", name, exc)
+            image_caption = ""
+        for block_index, block in enumerate(blocks):
+            for c in split_text(block, "image"):
+                chunks.append(Chunk(chunk_id=_cid(name + "ocr", len(chunks), c), text=c, source=name,
+                                    file_type=FileType.IMAGE,
+                                    extra={"kind": "ocr", "block": block_index}))
+        for i, c in enumerate(split_text(image_caption, "image") if image_caption.strip() else []):
+            chunks.append(Chunk(chunk_id=_cid(name + "caption", i, c), text=c, source=name,
+                                file_type=FileType.IMAGE, extra={"kind": "caption"}))
+        if not chunks:
+            raise ValueError(f"No OCR text or BLIP caption could be extracted from image: {name}")
     else:
         raise ValueError(f"Unsupported file type: {ext}")
     return chunks

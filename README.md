@@ -1,26 +1,37 @@
-# Agentic RAG – Finance & Market Analysis
+# Agentic RAG - Finance & Market Analysis
 
 See `plan.md` (who does what) and `design.md` (architecture).
 
 ## Setup
-```
-python -m venv .venv --system-site-packages
-.venv\Scripts\activate
+
+```bash
+python3 -m venv .venv --system-site-packages
+source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env
+cp .env.example .env
 python scripts/generate_sample_data.py
 ```
-Install Tesseract OCR separately (optional; BLIP caption is the fallback).
+
+On Windows, activate with `.venv\Scripts\activate` and copy `.env.example` to `.env`.
+Install Tesseract OCR separately for image text extraction. BLIP image captioning is
+also attempted for images and requires model access on first use.
 
 ## Run
+
+Start the API and UI in separate terminals:
+
 ```
 uvicorn app.api.main:app --reload --port 8000
 streamlit run ui/streamlit_app.py
 ```
 
+Set `API_URL` in the environment (or `.env`) if the API is not at
+`http://localhost:8000`.
+
 ## Test
+
 ```
-pytest
+python -m pytest
 ```
 
 ## Ownership
@@ -29,3 +40,16 @@ pytest
 - Dev C: `app/api`, `app/tracing`, `app/multiagent`, `ui`, `tests`
 
 Work against `app/schemas.py`; use `tests/fakes.py` for mocks.
+
+## Assignment guide
+
+See [`GUIDE.html`](GUIDE.html) for the full design and Dev A/B/C task walkthrough.
+[`DEV_C_GUIDE.html`](DEV_C_GUIDE.html) gives a shorter API, UI, and operations reference.
+
+The retrieval evaluation contains 20 sample-data queries:
+
+```bash
+python scripts/eval_retrieval.py
+```
+
+It ingests the generated sample files and loads the embedding model on first run.
