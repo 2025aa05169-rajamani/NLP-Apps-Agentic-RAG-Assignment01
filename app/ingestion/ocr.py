@@ -1,37 +1,55 @@
-"""Image -> text via Tesseract OCR and BLIP caption. Owner: Dev A."""
+"""Image -> text via RapidOCR (pip-only, no system binary), plus BLIP caption. Owner: Dev A."""
 import logging
 
 import cv2
 import numpy as np
 
-from app.config import settings
-
 logger = logging.getLogger(__name__)
+
+_rapid = None
+
+
+def _rapid_blocks(path: str) -> list[str]:
+    """RapidOCR (ONNX runtime, no system binary). Lines are grouped into blocks by vertical gap."""
+    global _rapid
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        logger.warning("rapidocr-onnxruntime is not installed; run: pip install rapidocr-onnxruntime")
+        return []
+    img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise ValueError(f"Could not decode image: {path}")
+    if _rapid is None:
+        _rapid = RapidOCR()
+    try:
+        result, _ = _rapid(img)
+    except Exception as exc:
+        logger.warning("RapidOCR failed: %s", exc)
+        return []
+    if not result:
+        return []
+    # each item: [box(4 points), text, score]; sort top-to-bottom, then left-to-right
+    lines = sorted(((min(p[1] for p in b), max(p[1] for p in b), min(p[0] for p in b), t.strip())
+                    for b, t, _ in result if t.strip()))
+    if not lines:
+        return []
+    heights = sorted(bot - top for top, bot, _, _ in lines)
+    gap_limit = 1.0 * heights[len(heights) // 2]
+    blocks, cur, prev_bot = [], [], None
+    for top, bot, _, text in lines:
+        if prev_bot is not None and top - prev_bot > gap_limit:
+            blocks.append(" ".join(cur))
+            cur = []
+        cur.append(text)
+        prev_bot = bot
+    if cur:
+        blocks.append(" ".join(cur))
+    return blocks
 
 
 def ocr_blocks(path: str) -> list[str]:
-    try:
-        import pytesseract
-    except ImportError:
-        logger.warning("pytesseract is not installed; image OCR is unavailable.")
-        return []
-    if settings.tesseract_cmd:
-        pytesseract.pytesseract.tesseract_cmd = settings.tesseract_cmd
-    img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
-    if img is None:
-        raise ValueError(f"Could not decode image: {path}")
-    img = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
-    try:
-        data = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT)
-    except pytesseract.TesseractError as exc:
-        logger.warning("Tesseract OCR failed; image captioning may be used instead: %s", exc)
-        return []
-    grouped: dict[int, list[str]] = {}
-    for block, word in zip(data["block_num"], data["text"]):
-        word = word.strip()
-        if word:
-            grouped.setdefault(int(block), []).append(word)
-    return [" ".join(words) for words in grouped.values()]
+    return _rapid_blocks(path)
 
 
 def ocr_text(path: str) -> str:

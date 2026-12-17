@@ -16,7 +16,7 @@ transformers>=4.40
 accelerate
 pypdf
 pdfplumber
-pytesseract
+rapidocr-onnxruntime
 Pillow
 duckduckgo-search>=6.0
 reportlab

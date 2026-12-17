@@ -13,7 +13,8 @@ python scripts/generate_sample_data.py
 ```
 
 On Windows, activate with `.venv\Scripts\activate` and copy `.env.example` to `.env`.
-Install Tesseract OCR separately for image text extraction. BLIP image captioning is
+Image OCR uses RapidOCR (`rapidocr-onnxruntime`, installed by pip; no system binary
+needed). BLIP image captioning is
 also attempted for images and requires model access on first use.
 
 ## Run

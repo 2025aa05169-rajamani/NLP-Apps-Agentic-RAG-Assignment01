@@ -19,7 +19,6 @@ class Settings(BaseSettings):
     openai_base_url: str = "http://localhost:8001/v1"
     openai_api_key: str = "EMPTY"
     enable_multi_agent: bool = False
-    tesseract_cmd: str = ""
     api_url: str = "http://localhost:8000"
 
 

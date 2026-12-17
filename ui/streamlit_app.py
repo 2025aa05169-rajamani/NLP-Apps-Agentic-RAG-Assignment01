@@ -1,12 +1,18 @@
 """Streamlit UI. Owner: Dev C."""
 import json
+import sys
 from pathlib import Path
 
-import pandas as pd
-import requests
-import streamlit as st
+# Streamlit only adds ui/ to sys.path; add the project root so `app` is importable.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-from app.config import settings
+import pandas as pd  # noqa: E402
+import requests  # noqa: E402
+import streamlit as st  # noqa: E402
+
+from app.config import settings  # noqa: E402
 
 API = settings.api_url.rstrip("/")
 st.set_page_config(page_title="Finance Agentic RAG", layout="wide")

@@ -23,13 +23,13 @@ Each dev can work with mocks: `FakeVectorStore`, `FakeLLM` (in `tests/fakes.py`)
 |---|---|---|---|
 | 1 | Repo env, freeze schemas, sample-data script | Same; LLM interface + FakeLLM | Same; API skeleton, Streamlit layout w/ mock data |
 | 2–3 | Loaders: PDF (long/short), TXT; chunking | Calculator + Vector tool; ReAct prompt/parser | `/chat` SSE, trace recorder, UI two-column view |
-| 4–5 | Image: Tesseract + BLIP; Chroma persistence; metadata | Decomposer, Web fallback, router; LangGraph wiring | `/ingest` bulk upload, trace toggle, JSON/CSV export |
+| 4–5 | Image: RapidOCR + BLIP; Chroma persistence; metadata | Decomposer, Web fallback, router; LangGraph wiring | `/ingest` bulk upload, trace toggle, JSON/CSV export |
 | 6 | Retrieval tuning (k, MMR, threshold), eval set | Guards, error handling, citations | Stats/latency dashboard, Task B toggle |
 | 7 | Integration, E2E on VM | Integration | Integration, README, demo, report |
 
 ## 4. Task A work breakdown
 **Dev A**
-1. Loaders: `pypdf`/`pdfplumber` (page numbers kept), `.txt`, images (Tesseract via OpenCV pre-processing + BLIP caption; merge text).
+1. Loaders: `pypdf`/`pdfplumber` (page numbers kept), `.txt`, images (RapidOCR + BLIP caption; merge text).
 2. Chunking: long PDF 800 tokens/120 overlap; short PDF/TXT 400/60; image = one chunk per OCR block ≤400. Justification in `design.md` §5.
 3. Embeddings: `BAAI/bge-small-en-v1.5` (384-d, CPU friendly), normalized.
 4. Chroma collection with metadata `{source, file_type, page, chunk_id, doc_class}`.
@@ -66,7 +66,7 @@ Each dev can work with mocks: `FakeVectorStore`, `FakeLLM` (in `tests/fakes.py`)
 | Risk | Mitigation |
 |---|---|
 | Small local LLM emits bad JSON | Strict parser + retry + heuristic router |
-| Tesseract binary missing | BLIP caption fallback; documented install |
+| RapidOCR model/package missing | BLIP caption fallback; `pip install rapidocr-onnxruntime` |
 | Slow CPU inference | Smaller model option (`Qwen2.5-1.5B`), caching |
 | Context overflow | Budget manager, top-k=4, chunk caps |
 | Dependency conflicts with TF/Keras | Separate pip groups; no TF use in app |
