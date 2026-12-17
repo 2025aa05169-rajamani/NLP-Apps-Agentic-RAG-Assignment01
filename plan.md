@@ -36,7 +36,7 @@ Each dev can work with mocks: `FakeVectorStore`, `FakeLLM` (in `tests/fakes.py`)
 5. Sample data generator; retrieval evaluation (hit@k).
 
 **Dev B**
-1. `LLM` interface; `HFLocalLLM` (Qwen2.5-3B-Instruct, 4-bit optional), `OpenAICompatLLM` optional.
+1. `LLM` interface; `HFLocalLLM` (Qwen2.5-1.5B-Instruct default for CPU; 3B optional, 4-bit optional on GPU), `OpenAICompatLLM` optional.
 2. LangGraph graph: `reason → act → observe → (loop | finish)`; max_iterations=6; per-tool timeout.
 3. Tools: `vector_search`, `decompose_query`, `calculator`, `web_search`.
 4. Routing prompt + deterministic heuristics fallback (numbers → calculator; low retrieval score → web).

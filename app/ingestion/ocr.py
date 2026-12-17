@@ -1,8 +1,8 @@
 """Image -> text via RapidOCR (pip-only, no system binary), plus BLIP caption. Owner: Dev A."""
 import logging
 
-import cv2
 import numpy as np
+from PIL import Image
 
 logger = logging.getLogger(__name__)
 
@@ -17,9 +17,11 @@ def _rapid_blocks(path: str) -> list[str]:
     except ImportError:
         logger.warning("rapidocr-onnxruntime is not installed; run: pip install rapidocr-onnxruntime")
         return []
-    img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
-    if img is None:
-        raise ValueError(f"Could not decode image: {path}")
+    try:
+        with Image.open(path) as im:
+            img = np.asarray(im.convert("RGB"))[:, :, ::-1].copy()  # RGB -> BGR
+    except Exception as exc:
+        raise ValueError(f"Could not decode image: {path}") from exc
     if _rapid is None:
         _rapid = RapidOCR()
     try:

@@ -20,7 +20,7 @@ Streamlit UI ──HTTP/SSE──> FastAPI ──> AgentRunner (LangGraph)
 |---|---|---|
 | Config | `app/config.py` | env-driven pydantic settings |
 | Contracts | `app/schemas.py` | Chunk, TraceStep, AgentRequest, IngestReport |
-| LLM | `app/llm/` | `LLM.generate(messages)->str`; `HFLocalLLM` default Qwen2.5-3B-Instruct |
+| LLM | `app/llm/` | `LLM.generate(messages)->str`; `HFLocalLLM` default Qwen2.5-1.5B-Instruct (CPU-friendly; 3B optional) |
 | Ingestion | `app/ingestion/` | loaders, OCR, chunking, pipeline |
 | Vector store | `app/vectorstore/chroma_store.py` | persistent, metadata filter |
 | Tools | `app/tools/` | uniform `Tool` interface |
@@ -36,7 +36,7 @@ Streamlit UI ──HTTP/SSE──> FastAPI ──> AgentRunner (LangGraph)
 | Long PDF (e.g., 10-K, tax guide) | pdfplumber per page | 800 tokens (~3200 chars), 120 overlap (15%), split on paragraph/sentence boundaries | Keeps whole sections/tables coherent; overlap preserves cross-boundary context |
 | Short PDF (fact sheet) | pdfplumber | 400 / 60 | Dense content; smaller chunks give precise hits |
 | TXT (FAQ, articles) | UTF-8 read | 400 / 60, FAQ split by Q/A | Q&A pairs stay intact |
-| Image (table screenshot, flyer) | OpenCV decode → RapidOCR (ONNX) **and** BLIP caption | OCR text ≤400 tokens; caption stored as separate chunk | OCR captures numbers; caption captures layout/chart meaning |
+| Image (table screenshot, flyer) | Pillow decode → RapidOCR (ONNX) **and** BLIP caption | OCR text ≤400 tokens; caption stored as separate chunk | OCR captures numbers; caption captures layout/chart meaning |
 
 - **Embedding:** `BAAI/bge-small-en-v1.5` (384-d, ~130MB, CPU-friendly, strong retrieval for its size), normalized, cosine. Queries use the BGE instruction prefix.
 - **Retrieval:** top-k = 4 (fetch 12, MMR rerank λ=0.5), similarity threshold 0.35; below threshold → tool reports "low confidence", agent may fall back to web.

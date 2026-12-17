@@ -1,5 +1,5 @@
 """Chroma-backed store. Owner: Dev A."""
-from functools import lru_cache
+import threading
 from typing import Optional
 
 import chromadb
@@ -97,6 +97,15 @@ class ChromaStore:
         return {"total_chunks": self.col.count()}
 
 
-@lru_cache(maxsize=1)
+_store: Optional[ChromaStore] = None
+_store_lock = threading.Lock()
+
+
 def get_store() -> ChromaStore:
-    return ChromaStore()
+    """Thread-safe singleton. Failed initialisation is not cached, so the next call retries."""
+    global _store
+    if _store is None:
+        with _store_lock:
+            if _store is None:
+                _store = ChromaStore()
+    return _store

@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     llm_backend: str = "hf_local"
-    llm_model: str = "Qwen/Qwen2.5-3B-Instruct"
+    llm_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
     embed_model: str = "BAAI/bge-small-en-v1.5"
     chroma_dir: str = "data/chroma"
     trace_dir: str = "data/traces"
