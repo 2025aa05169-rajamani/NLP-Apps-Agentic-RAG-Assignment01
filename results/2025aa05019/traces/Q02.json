@@ -16,8 +16,8 @@
       "tool": null,
       "content": "The question asks about specific financial data from a company's quarterly report.",
       "chunks": [],
-      "latency_ms": 3434.577226638794,
-      "ts": 1797582829.2835124
+      "latency_ms": 3419.5947647094727,
+      "ts": 1797583474.6403508
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -27,7 +27,7 @@
       "content": "{\"query\": \"Infosys quarterly revenue\"}",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797582829.283538
+      "ts": 1797583474.6403868
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -81,8 +81,8 @@
           "score": 0.6758514654947063
         }
       ],
-      "latency_ms": 263.5660171508789,
-      "ts": 1797582829.5477376
+      "latency_ms": 262.6497745513916,
+      "ts": 1797583474.9036233
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -91,8 +91,8 @@
       "tool": null,
       "content": "The question is asking for Infosys' reported revenue for Q2 2026.",
       "chunks": [],
-      "latency_ms": 7748.290777206421,
-      "ts": 1797582837.2968202
+      "latency_ms": 7774.247407913208,
+      "ts": 1797583482.6786711
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -102,7 +102,7 @@
       "content": "{\"expression\": \"(5145/100)*100\"}",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797582837.2968466
+      "ts": 1797583482.6786983
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -111,8 +111,8 @@
       "tool": "calculator",
       "content": "5145.0",
       "chunks": [],
-      "latency_ms": 0.2319812774658203,
-      "ts": 1797582837.2974713
+      "latency_ms": 0.3743171691894531,
+      "ts": 1797583482.679424
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -121,8 +121,8 @@
       "tool": null,
       "content": "The calculation shows that Infosys reported $5,145 million in Q2 2026 revenue.",
       "chunks": [],
-      "latency_ms": 7119.340181350708,
-      "ts": 1797582844.4174597
+      "latency_ms": 7096.383571624756,
+      "ts": 1797583489.7764418
     },
     {
       "trace_id": "2025aa05019-Q02",
@@ -132,7 +132,7 @@
       "content": "$5,145 million\n\nSources: [Infosys_Earnings.jpg:None] [tcs_earnings.jpg:None]",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797582844.4175022
+      "ts": 1797583489.7764904
     }
   ]
 }

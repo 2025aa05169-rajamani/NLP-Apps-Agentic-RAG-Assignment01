@@ -2,25 +2,25 @@
   "bits_id": "2025aa05019",
   "tests": 7,
   "tool_usage": {
-    "vector_search": 10,
+    "vector_search": 6,
     "calculator": 4,
     "web_search": 2,
-    "decompose_query": 3
+    "decompose_query": 2
   },
   "latency_ms_by_step_type": {
-    "thought": 241898.0,
+    "thought": 160056.7,
     "action": 0.0,
-    "observation": 25415.4,
+    "observation": 11863.0,
     "final": 0.0,
     "error": 0.0
   },
   "wall_seconds_by_test": {
-    "Q01": 49.5,
+    "Q01": 48.2,
     "Q02": 18.6,
     "Q03": 18.3,
     "Q04": 9.8,
-    "Q05": 56.9,
-    "Q06": 99.2,
-    "Q07": 23.0
+    "Q05": 50.7,
+    "Q06": 14.3,
+    "Q07": 18.2
   }
 }
