@@ -7,34 +7,34 @@
   ],
   "max_iterations": 6,
   "expected_tool": "vector_search",
-  "wall_seconds": 117.3,
+  "wall_seconds": 18.6,
   "steps": [
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 0,
       "type": "thought",
       "tool": null,
-      "content": "The question requires specific financial data from Infosys. Let's start by searching local documents to find relevant information.",
+      "content": "The question asks about specific financial data from a company's quarterly report.",
       "chunks": [],
-      "latency_ms": 7145.888566970825,
-      "ts": 1797581560.8398967
+      "latency_ms": 3434.577226638794,
+      "ts": 1797582829.2835124
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 1,
       "type": "action",
       "tool": "vector_search",
-      "content": "{\"query\": \"Infosys revenue quarter\"}",
+      "content": "{\"query\": \"Infosys quarterly revenue\"}",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797581560.8399184
+      "ts": 1797582829.283538
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 2,
       "type": "observation",
       "tool": "vector_search",
-      "content": "[Infosys_Earnings.jpg:None] (score=0.79) Infosys IFRS-INR Navigate yournext PressRelease DifferentiatedAlstrategyandasharpfocusonvalueunlockpropels29%sequential growthinAlrevenues RobustQ2largedealTCVat$5.2billion with62%netnew\uff1blayssolidfoundationforfuture growth FY 27revenueguidancerevisedto1%-2%andmarginguidanceretainedat20%-22% Bengaluru,India -October 23,2026:Infosys (NSE,BSE,NYSE: IN\n[tcs_earnings.jpg:None] (score=0.56) 647 Total non-current liabilities 12,901 12,959 Current liabilities Financil liabilities Lease liabilities 1,749 1,830 Trade payables 15,206 14,808 Other financial liabilities 8,013 11,194 8(g) 4,232 4,487 Unearned and deferred revenue Other liabilities 7,048 6,866 10(f) 459 1,378 10(g) Provisions Employee benefit obligations 5,600 13 6,080 Income \n[tcs_earnings.jpg:None] (score=0.60) TATA CONSULTANCYSERVICESLIMITED Consolidated Interim Balance Sheet (crore) As at Note As at September30,2026 March 31, 2026 ASSETS Non-current assets 11,893 11,032 10(a) Property, plant and equipment 2,380 2,665 Capital work-in-progress 10(a) 11,692 11,027 9 Right-of-use assets 8,463 8,384 Goodwill 10(b) 10(c) 824 879 Other intangible assets Financ\n[Infosys_Earnings.jpg:None] (score=0.66) 1.2%QQ $5.2Bn 8.7%YoY $0.93Bn 10.5% 21.0% 1.5%YoY FreeCashFlow LargeDealTCV Operating EPSIncrease Al as a % of (62% Net New) Revenue (FCF) CCGrowth (terms) Margin GuidanceforFY27: Revenue growth of 1%-2% in constant currency Operating margin of 20%-22% Keyhighlights: ForthesixmonthsendedSeptember30,2026 ForthequarterendedSeptember30,2026 \u00b7Revenuesi",
+      "content": "[Infosys_Earnings.jpg:None] (score=0.80) Infosys IFRS-INR Navigate yournext PressRelease DifferentiatedAlstrategyandasharpfocusonvalueunlockpropels29%sequential growthinAlrevenues RobustQ2largedealTCVat$5.2billion with62%netnew\uff1blayssolidfoundationforfuture growth FY 27revenueguidancerevisedto1%-2%andmarginguidanceretainedat20%-22% Bengaluru,India -October 23,2026:Infosys (NSE,BSE,NYSE: INFY),a globalleader in Al-first business consulting and technology services,delivered$5,145millioninQ2revenues,yearonyear 21.0%.EPS growth was 8.7% year on year in rupee terms.TCV of large deal wins was $5.2 billion, with 62% net new.\nH1 revenues grew at 1.9% year on year in constant currency.\nOperating margin for H1 was at 21.0%.\n*We had strong large deals of $5.2 billion, including a mega deal of over $2 billion,reinforcing our positionasa trustedpartnerin themarketplacewhen clients embark onlarge and complex transformation programs.Our Al revenue was at 10.5% and grew 29% quarter-on-quarter.As enterprises move to Aladoption at scale,the str\n[tcs_earnings.jpg:None] (score=0.57) 647 Total non-current liabilities 12,901 12,959 Current liabilities Financil liabilities Lease liabilities 1,749 1,830 Trade payables 15,206 14,808 Other financial liabilities 8,013 11,194 8(g) 4,232 4,487 Unearned and deferred revenue Other liabilities 7,048 6,866 10(f) 459 1,378 10(g) Provisions Employee benefit obligations 5,600 13 6,080 Income tax liabilities (net) 14,751 15,100 57,887 60,914 Total current liabilities TOTAL EQUITY AND LIABILITIES 1,90,782 1,82,351\n[tcs_earnings.jpg:None] (score=0.61) TATA CONSULTANCYSERVICESLIMITED Consolidated Interim Balance Sheet (crore) As at Note As at September30,2026 March 31, 2026 ASSETS Non-current assets 11,893 11,032 10(a) Property, plant and equipment 2,380 2,665 Capital work-in-progress 10(a) 11,692 11,027 9 Right-of-use assets 8,463 8,384 Goodwill 10(b) 10(c) 824 879 Other intangible assets Financial assets 258 218 8(a) Investments Trade receivables 99 Billed (q)8 209 137 114 1,024 775 8(e) Loans 2,944 1,762 8(f) Other financial assets 4,551 4,465 Deferred tax assets (net) 16 1,817 1,439 Income tax assets (net) 2,263 2,605 10(d) Other assets Total non-current assets 46,646 47,273 Current assets 10(e) 28 29 Inventories Financial assets 40,582 33,770 8(a) Investments Trade receivables 58,516 57,630 Billed (q)8 10,512 10,084 n 5,106 6,417 Cash and cash equivalents 8(c) 8(d) 8,952 6,491 Other balances with banks 1,563 1,659 8(e) Loans Other financial assets 2,489 1,833 8(f) 642 1,259 Income tax assets (net) 10(d) Other assets 15,119 16,53\n[Infosys_Earnings.jpg:None] (score=0.68) 1.2%QQ $5.2Bn 8.7%YoY $0.93Bn 10.5% 21.0% 1.5%YoY FreeCashFlow LargeDealTCV Operating EPSIncrease Al as a % of (62% Net New) Revenue (FCF) CCGrowth (terms) Margin GuidanceforFY27: Revenue growth of 1%-2% in constant currency Operating margin of 20%-22% Keyhighlights: ForthesixmonthsendedSeptember30,2026 ForthequarterendedSeptember30,2026 \u00b7RevenuesinCCtermsgrewby1.9%YoY RevenuesinCCtermsgrewby1.5%YoYand 1.2%QQ Reportedrevenuesat97,454crore,growthof Reportedrevenuesat49,244crore,growthof 12.3%YoY 10.7%YoY Operatingmarginwas stableat 21.0% \u00b7Operatingmargin was stable at 21.0% \u00b7BasicEPSat38.51,growthof11.7%YoY \u00b7BasicEPSat19.32,growthof8.7%YoY \u00b7FCFat17,949crore,growth of4.3%YoY; FCFat8,898crore,declineof8.1%YoY; FCFconversionat115.0%ofnetprofit FCFconversion at 113.5%of netprofit",
       "chunks": [
         {
           "chunk_id": "69782aad9a95d0f95de9ef5667427e0e",
@@ -45,7 +45,7 @@
           "extra": {
             "doc_class": "image_ocr"
           },
-          "score": 0.7940563265655036
+          "score": 0.8015741016826144
         },
         {
           "chunk_id": "ec47afa0c4b41251cded2287d854c1eb",
@@ -56,7 +56,7 @@
           "extra": {
             "doc_class": "image_ocr"
           },
-          "score": 0.555128034011954
+          "score": 0.5666671129895907
         },
         {
           "chunk_id": "c61e5e8cb54c40ca8688af94f38e0a84",
@@ -67,7 +67,7 @@
           "extra": {
             "doc_class": "image_ocr"
           },
-          "score": 0.5982553390554646
+          "score": 0.609783471270845
         },
         {
           "chunk_id": "da22125df3637f18dcbb32d41baf7aeb",
@@ -78,201 +78,61 @@
           "extra": {
             "doc_class": "image_ocr"
           },
-          "score": 0.6589848002292372
+          "score": 0.6758514654947063
         }
       ],
-      "latency_ms": 252.99334526062012,
-      "ts": 1797581561.0934649
+      "latency_ms": 263.5660171508789,
+      "ts": 1797582829.5477376
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 3,
       "type": "thought",
       "tool": null,
-      "content": "The search results contain some financial statements but do not directly provide the revenue figure for the quarter. We need to look deeper into the document to find the specific quarter's revenue number.",
+      "content": "The question is asking for Infosys' reported revenue for Q2 2026.",
       "chunks": [],
-      "latency_ms": 13151.353597640991,
-      "ts": 1797581574.245521
+      "latency_ms": 7748.290777206421,
+      "ts": 1797582837.2968202
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 4,
       "type": "action",
-      "tool": "decompose_query",
-      "content": "{\"question\": \"What revenue did Infosys report for the quarter?\"}",
+      "tool": "calculator",
+      "content": "{\"expression\": \"(5145/100)*100\"}",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797581574.245548
+      "ts": 1797582837.2968466
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 5,
       "type": "observation",
-      "tool": "decompose_query",
-      "content": "1. What revenue did Infosys report for the quarter?",
+      "tool": "calculator",
+      "content": "5145.0",
       "chunks": [],
-      "latency_ms": 6312.141895294189,
-      "ts": 1797581580.5584624
+      "latency_ms": 0.2319812774658203,
+      "ts": 1797582837.2974713
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 6,
       "type": "thought",
       "tool": null,
-      "content": "Now that we have decomposed the main question into a more specific query, we can focus on finding the quarterly revenue figure for Infosys. Let's try searching the local documents again with this refined query.",
+      "content": "The calculation shows that Infosys reported $5,145 million in Q2 2026 revenue.",
       "chunks": [],
-      "latency_ms": 13354.143381118774,
-      "ts": 1797581593.913394
+      "latency_ms": 7119.340181350708,
+      "ts": 1797582844.4174597
     },
     {
       "trace_id": "2025aa05019-Q02",
       "idx": 7,
-      "type": "action",
-      "tool": "vector_search",
-      "content": "{\"query\": \"Infosys revenue quarter\"}",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581593.9134183
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 8,
-      "type": "observation",
-      "tool": "vector_search",
-      "content": "No new results; matching chunks were already seen.",
-      "chunks": [],
-      "latency_ms": 229.1717529296875,
-      "ts": 1797581594.14322
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 9,
-      "type": "thought",
-      "tool": null,
-      "content": "Local documents do not provide the specific revenue figure for the quarter. Since we have already tried searching locally, we will now use the web search to find the required information.",
-      "chunks": [],
-      "latency_ms": 11091.745376586914,
-      "ts": 1797581605.2357624
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 10,
-      "type": "action",
-      "tool": "web_search",
-      "content": "{\"query\": \"Infosys Q4 revenue 2022\"}",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581605.2357855
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 11,
-      "type": "observation",
-      "tool": "web_search",
-      "content": "[web:https://www.infosys.com/investors/reports-filings/quarterly-results/2021-2022/q4/documents/transcripts/earningscall.pdf] Infosys Earnings Call Q4 FY22: Our Q4 revenue growth was 20.6% YoY and 1.2% QoQ in constant currency terms. Our industry-leading performance in FY2022 would not have been possible without the relentless commitment from our employees.\n[web:https://groww.in/blog/infosys-quarterly-results-q4-fy22] Infosys Q4 Results 2022 - 12.1% YoY jump in Profit to Rs ...Infosys (INFY) Q4 2022 Earnings Report - TipRanksInfosys Q4 Net Profit Jumps 12% YoY to Rs 5,686 Crore ...Microsoft Word - Infosys Q4FY22 - MoneycontrolInfosys Q4 net profit jumps 12% to Rs 5,686 crore; to move ...: See full list on groww.in See full list on groww.in Salil Parekh, CEO and MD, Infosys, said that Infosys annual growth and performance are driven by deeply differentiated digital and Infosys Cobalt led cloud capabilities, powered by \u2018One Infosys\u2019 approach. According to the management, the company co\n[web:https://www.tipranks.com/stocks/infy/earnings/q4-2022-report] Infosys (INFY) Q4 2022 Earnings Report - TipRanks: Apr 12, 2022 \u00b7 Infosys (INFY) Q4 2022 earnings report: EPS and revenue results vs. estimates, earnings call summary, audio and slide deck.",
-      "chunks": [],
-      "latency_ms": 2676.117420196533,
-      "ts": 1797581607.9125397
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 12,
-      "type": "thought",
-      "tool": null,
-      "content": "The web search provided some information about Infosys' Q4 results, including a 12. 1% YoY jump in net profit. However, it does not explicitly state the revenue figure for the quarter. We need to look further to find the exact revenue number.",
-      "chunks": [],
-      "latency_ms": 16404.1645526886,
-      "ts": 1797581624.3175123
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 13,
-      "type": "action",
-      "tool": "web_search",
-      "content": "{\"query\": \"Infosys Q4 revenue 2022\"}",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581624.3175356
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 14,
-      "type": "observation",
-      "tool": "web_search",
-      "content": "ERROR: web search failed: No results found.",
-      "chunks": [],
-      "latency_ms": 3054.9094676971436,
-      "ts": 1797581627.373098
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 15,
-      "type": "thought",
-      "tool": null,
-      "content": "Despite multiple searches, no direct revenue figure for Infosys' Q4 2022 is available through web searches. Given the constraints, we might need to infer the revenue from other financial metrics provided.",
-      "chunks": [],
-      "latency_ms": 15913.121223449707,
-      "ts": 1797581643.287028
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 16,
-      "type": "action",
-      "tool": "calculator",
-      "content": "{\"expression\": \"(12. 1 / 100) * 100\"}",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581643.2870512
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 17,
-      "type": "observation",
-      "tool": "calculator",
-      "content": "ERROR: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)",
-      "chunks": [],
-      "latency_ms": 0.29659271240234375,
-      "ts": 1797581643.2877169
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 18,
-      "type": "thought",
-      "tool": null,
-      "content": "It seems there was an error in the expression used for calculation. The correct approach would be to extract the percentage increase in revenue from the earnings call transcript and apply it to the previous quarter's revenue. However, since we don't have the previous quarter's revenue, we cannot calculate it accurately without additional data.",
-      "chunks": [],
-      "latency_ms": 16833.92596244812,
-      "ts": 1797581660.1224265
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 19,
-      "type": "action",
-      "tool": "web_search",
-      "content": "{\"query\": \"Infosys Q3 revenue 2022\"}",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581660.1224504
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 20,
-      "type": "error",
-      "tool": null,
-      "content": "max_iterations reached",
-      "chunks": [],
-      "latency_ms": 0.0,
-      "ts": 1797581670.9975705
-    },
-    {
-      "trace_id": "2025aa05019-Q02",
-      "idx": 21,
       "type": "final",
       "tool": null,
-      "content": "According to the Infosys Earnings Call Q4 FY22 transcript, the company reported a 20. 6% year-over-year (YoY) growth in revenue in constant currency terms for the quarter. However, the exact revenue figure for the quarter is not provided directly in the given source material.\n\nSources: [Infosys_Earnings.jpg:None] [tcs_earnings.jpg:None]\n\n(Note: unverified citations were removed.)\n\n(Note: iteration limit reached.)",
+      "content": "$5,145 million\n\nSources: [Infosys_Earnings.jpg:None] [tcs_earnings.jpg:None]",
       "chunks": [],
       "latency_ms": 0.0,
-      "ts": 1797581670.9976263
+      "ts": 1797582844.4175022
     }
   ]
 }

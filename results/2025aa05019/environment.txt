@@ -1,6 +1,6 @@
 bits_id: 2025aa05019
-run_started: 2026-12-18T13:38:04
-git_commit: b49dca1e2248e70084f1103cd6d709f965de6994
+run_started: 2026-12-18T14:02:19
+git_commit: 9dbb37ffa532860a1ad580646a0f75b346890f7f
 python: 3.10.22
 platform: Linux-5.14.0-570.55.1.el9_6.x86_64-x86_64-with-glibc2.34
 cuda_available: False (gpu: none)
@@ -17,11 +17,11 @@ pkg rapidocr-onnxruntime: 1.4.4
 pkg duckduckgo-search: 8.1.1
 pkg pydantic: 2.14.4
 setting llm_backend: hf_local
-setting llm_model: Qwen/Qwen2.5-3B-Instruct
+setting llm_model: Qwen/Qwen2.5-1.5B-Instruct
 setting embed_model: BAAI/bge-small-en-v1.5
 setting chroma_dir: /home/s2025aa05019/workspace/run/chroma
 setting top_k: 4
 setting sim_threshold: 0.35
 setting max_iterations: 6
 setting tool_timeout_s: 120
-setting context_budget_chars: 8000
+setting context_budget_chars: 12000
