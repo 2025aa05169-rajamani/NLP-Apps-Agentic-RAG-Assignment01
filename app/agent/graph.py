@@ -33,6 +33,7 @@ class State(TypedDict, total=False):
     seen_chunks: list  # chunk ids already shown to the model
     last_low: bool     # last vector_search was low confidence
     cites: list        # "[source:page]" strings seen in retrieved chunks
+    subqs: list        # sub-questions returned by decompose_query
 
 
 def _parse(raw: str) -> dict:
@@ -206,7 +207,7 @@ class AgentRunner:
         d = self._routing_rules(s, d)
         # A low-confidence local search should not be repeated when web search is available.
         if (s.get("last_low") and "web_search" not in s.get("used", []) and "web_search" in self.tools
-                and d.get("action") == "vector_search"):
+                and d.get("action") == "vector_search" and not d.get("forced")):
             d = {"thought": "Low retrieval score; using web fallback.", "action": "web_search",
                  "action_input": {"query": s["question"]}}
         ms = (time.time() - t0) * 1000
@@ -229,6 +230,17 @@ class AgentRunner:
     def _routing_rules(self, s: State, d: dict) -> dict:
         """Deterministic routing the small model tends to skip (shown in the trace)."""
         used, q = s.get("used", []), s["question"]
+        subqs = s.get("subqs") or []
+        if subqs and "decompose_query" in used and "vector_search" in self.tools:
+            done = used[used.index("decompose_query") + 1:].count("vector_search")
+            if done < len(subqs) and d.get("action") != "vector_search":
+                sq = subqs[done]
+                args = {"query": sq}
+                file_types = _file_type_hints(sq, s.get("file_types"))
+                if file_types:
+                    args["file_types"] = file_types
+                return {"thought": f"Routing rule: search the documents for sub-question {done + 1}: {sq}",
+                        "action": "vector_search", "action_input": args, "forced": True}
         if not used and _COMPARE_RE.search(q) and "decompose_query" in self.tools:
             return {"thought": "Routing rule: comparison question, split it into sub-questions first.",
                     "action": "decompose_query", "action_input": {"question": q}}
@@ -290,7 +302,10 @@ class AgentRunner:
         scratch = s["scratch"] + [
             {"role": "assistant", "content": json.dumps(d)},
             {"role": "user", "content": f"Observation: {obs}"}]
-        return {"scratch": scratch, "iteration": s["iteration"] + 1,
+        subqs = list(s.get("subqs") or [])
+        if d["action"] == "decompose_query" and res.ok:
+            subqs = list(res.data.get("sub_questions") or [])
+        return {"scratch": scratch, "iteration": s["iteration"] + 1, "subqs": subqs,
                 "used": list(s.get("used", [])) + [d["action"]],
                 "last_low": bool(res.low_confidence) if d["action"] == "vector_search" else s.get("last_low", False),
                 "cites": cites,
