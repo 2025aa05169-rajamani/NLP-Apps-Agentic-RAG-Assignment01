@@ -1,0 +1,138 @@
+{
+  "test_id": "Q02",
+  "purpose": "File-type filter: image",
+  "question": "What revenue did Infosys report for the quarter?",
+  "file_types": [
+    "image"
+  ],
+  "max_iterations": 6,
+  "expected_tool": "vector_search",
+  "wall_seconds": 17.2,
+  "steps": [
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 0,
+      "type": "thought",
+      "tool": null,
+      "content": "The question asks about specific financial data from a company's quarterly report.",
+      "chunks": [],
+      "latency_ms": 3337.193489074707,
+      "ts": 1797582708.4027312
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 1,
+      "type": "action",
+      "tool": "vector_search",
+      "content": "{\"query\": \"Infosys quarterly revenue\"}",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797582708.4027562
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 2,
+      "type": "observation",
+      "tool": "vector_search",
+      "content": "[Infosys_Earnings.jpg:None] (score=0.79) Infosys IFRS-INR PressRelease Navigateyournext Differentiated Al strategy and a sharp focus on value unlock propels 29%sequential growth in Al revenues RobustQ2 large deal TcV at $5.2 billion with 62%net new; lays solid foundation forfuture growth FY 27 revenue guidance revised to 1%-2% and margin guidance retained at 20%-22% Bengaluru, India - Oct\n[tcs_earnings.jpg:None] (score=0.55) Total non-current liabilities 12,901 12,959 Current liabilities Financial liabilities Lease liabilities 1,749 1,830 15,206 14,808 Trade payables Other financial liabilities 11,194 8,013 8(g) Unearned and deferred revenue 4,232 4,487 Other liabilities 10(f) 7,048 6,866 1,378 459 10(g) Provisions Employee benefit obligations 6,080 5,600 13 15,100 14,\n[tcs_earnings.jpg:None] (score=0.60) TATA CONSULTANCY SERVICES LIMITED Consolidated Interim Balance Sheet ( crore) Asat Note As at March 31, 2026 September 30, 2026 ASSETS Non-current assets 11,893 11,032 10(a) Property, plant and equipment 2.665 2,380 Capital work-in-progress 10(a) 11,692 11,027 Right-of-use assets 8.463 8.384 10(b) Goodwill 824 879 Other intangible assets 10(c) Fina\n[Infosys_Earnings.jpg:None] (score=0.63) \"We delivered operating margins of 21.0% in Q2 amidst heightened volatilty.\nFocus on cost and operational efficiency measures while making the required investments, have led to stable margins,\" said Jayesh Sanghrajka, cFo.\"Free cash flow of $928 million,representing 113.3% of net profit, underscores the financial strength of the business.\nThe Board",
+      "chunks": [
+        {
+          "chunk_id": "0116720fa80dccafdcdd3846fc2c27fc",
+          "text": "Infosys IFRS-INR PressRelease Navigateyournext Differentiated Al strategy and a sharp focus on value unlock propels 29%sequential growth in Al revenues RobustQ2 large deal TcV at $5.2 billion with 62%net new; lays solid foundation forfuture growth FY 27 revenue guidance revised to 1%-2% and margin guidance retained at 20%-22% Bengaluru, India - October 23, 2026: Infosys (NSE, BSE, NYSE: INFY), a global leader in Al-first business consulting and technology services, delivered S5,145 million in Q2 revenues, year on year 21.0%.\nEPS growth was 8.7% year on year in rupee terms.\nTCV of large deal wins was $5.2 billion, with 62% net new.\nH1 revenues grew at 1.9% year on year in constant currency.\nOperating margin for H1 was at 21.0%.\n\"We had strong large deals of $5.2 bilion, including a mega deal of over $2 billion, reinforcing our position as a trusted partner in the marketplace when clients embark on large and complex transformation programs.\nOur Al revenue was at 10.5% and grew 29% quarter-on-quarter.As enterprises move to Al adoption at scale, the strong growth in Al revenues is a recognition of our differentiated market positioning and client confidence,\" said Salil Parekh, cEo and MD.\n\"We are advising some of the largest global enterprise on their Al strategy and continue to invest in deep domain and technology capabilities to bring new ideas and an integrated ecosystem to help businesses unlock Al value at scale,\" he added.",
+          "source": "Infosys_Earnings.jpg",
+          "file_type": "image",
+          "page": null,
+          "extra": {
+            "doc_class": "image_ocr"
+          },
+          "score": 0.7889680038896391
+        },
+        {
+          "chunk_id": "c89a826eb77013b722a6215a20850b10",
+          "text": "Total non-current liabilities 12,901 12,959 Current liabilities Financial liabilities Lease liabilities 1,749 1,830 15,206 14,808 Trade payables Other financial liabilities 11,194 8,013 8(g) Unearned and deferred revenue 4,232 4,487 Other liabilities 10(f) 7,048 6,866 1,378 459 10(g) Provisions Employee benefit obligations 6,080 5,600 13 15,100 14,751 Income tax liabilities (net) 57.887 60.914 Total current liabilities TOTAL EQUITY AND LIABILITIES 1,90.782 1,82,351",
+          "source": "tcs_earnings.jpg",
+          "file_type": "image",
+          "page": null,
+          "extra": {
+            "doc_class": "image_ocr"
+          },
+          "score": 0.550676326052137
+        },
+        {
+          "chunk_id": "3fff240cb4edbbe5ff8d56aa61abcb71",
+          "text": "TATA CONSULTANCY SERVICES LIMITED Consolidated Interim Balance Sheet ( crore) Asat Note As at March 31, 2026 September 30, 2026 ASSETS Non-current assets 11,893 11,032 10(a) Property, plant and equipment 2.665 2,380 Capital work-in-progress 10(a) 11,692 11,027 Right-of-use assets 8.463 8.384 10(b) Goodwill 824 879 Other intangible assets 10(c) Financial assets 258 218 8(a) Investments Trade receivables 8(b) 209 99 Billed 137 114 1,024 775 8(e) Loans 1,762 2.944 Other financial assets 8() Deferred tax assets (net) 4,551 4,465 16 1,817 1,439 Income tax assets (net) 2.263 2.605 10(d) Other assets Total non-current assets 47,273 46,646 Current assets 10(e) 28 29 Inventories Financial assets 33,770 40,582 8(a) Investments Trade receivables 58.516 57,630 Billed 8(b) 10,512 10.084 Cash and cash equivalents 8(c) 5,106 6,417 8(d) Other balances with banks 8.952 6,491 8(e) 1,563 1,659 Loans Other financial assets 2,489 1,833 8(f) Income tax assets (net) 642 1,259 16.533 10(d) 15,119 Other assets 1:43,509 1:35.705 Total current assets TOTAL ASSETS 1,90,782 1,82,351 EQUITY AND LIABILITIES Equity 362 Share capital 362 (08 1,06.878 1.18.624 Equity attributable to shareholders of the Company 1,18,986 1,07,240 Non-controlling interests 1008 1238 Totalequity 1,19,994 1,08,478 Liabilities Non-current liabilities Financial liabilities 126 126 8(m) Class B compulsorily convertible preference shares 10,059 9,453 Lease liabilities 8(g) Otherfinancial liabilities 522 588 Employee benefit obligations 13 871 961 1,056 1,184 Deferred tax liabilties (net) 16 267 647 Unearned and deferred revenue",
+          "source": "tcs_earnings.jpg",
+          "file_type": "image",
+          "page": null,
+          "extra": {
+            "doc_class": "image_ocr"
+          },
+          "score": 0.5987733249671814
+        },
+        {
+          "chunk_id": "279c72acd5e126a31ff980c84bc5243f",
+          "text": "\"We delivered operating margins of 21.0% in Q2 amidst heightened volatilty.\nFocus on cost and operational efficiency measures while making the required investments, have led to stable margins,\" said Jayesh Sanghrajka, cFo.\"Free cash flow of $928 million,representing 113.3% of net profit, underscores the financial strength of the business.\nThe Board has announced an interim dividend of R26 per share, an increase of 13% from last year,\" he added.",
+          "source": "Infosys_Earnings.jpg",
+          "file_type": "image",
+          "page": null,
+          "extra": {
+            "doc_class": "image_ocr"
+          },
+          "score": 0.6323509012490628
+        }
+      ],
+      "latency_ms": 264.97507095336914,
+      "ts": 1797582708.6681917
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 3,
+      "type": "thought",
+      "tool": null,
+      "content": "The question is asking for Infosys' reported revenue for a specific quarter.",
+      "chunks": [],
+      "latency_ms": 4603.079557418823,
+      "ts": 1797582713.271969
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 4,
+      "type": "action",
+      "tool": "web_search",
+      "content": "{\"query\": \"Infosys quarterly revenue\"}",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797582713.2719965
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 5,
+      "type": "observation",
+      "tool": "web_search",
+      "content": "ERROR: web search failed: No results found.",
+      "chunks": [],
+      "latency_ms": 3843.273878097534,
+      "ts": 1797582717.116337
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 6,
+      "type": "thought",
+      "tool": null,
+      "content": "Web search returned no results for Infosys quarterly revenue.",
+      "chunks": [],
+      "latency_ms": 5113.6133670806885,
+      "ts": 1797582722.2305768
+    },
+    {
+      "trace_id": "2025aa05169-Q02",
+      "idx": 7,
+      "type": "final",
+      "tool": null,
+      "content": "I am unable to find the exact revenue figure for Infosys for a specific quarter using my current tools and resources.\n\nSources: [Infosys_Earnings.jpg:None] [tcs_earnings.jpg:None]",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797582722.230634
+    }
+  ]
+}
