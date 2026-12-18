@@ -18,6 +18,6 @@ pypdf
 pdfplumber
 rapidocr-onnxruntime
 Pillow
-duckduckgo-search>=6.0
+ddgs>=9.0
 reportlab
 pytest

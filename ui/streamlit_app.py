@@ -15,6 +15,34 @@ import streamlit as st  # noqa: E402
 from app.config import settings  # noqa: E402
 
 API = settings.api_url.rstrip("/")
+
+
+class _Event:
+    def __init__(self, event: str, data: str):
+        self.event, self.data = event, data
+
+
+def _sse_events(resp):
+    """Minimal SSE parser (avoids the sseclient package, whose variants differ)."""
+    event, data = "message", []
+    for raw in resp.iter_lines(decode_unicode=True):
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8", errors="replace")
+        line = (raw or "").rstrip("\r")
+        if not line:  # blank line = end of event
+            if data:
+                yield _Event(event, "\n".join(data))
+            event, data = "message", []
+        elif line.startswith(":"):
+            continue  # comment / keep-alive ping
+        elif line.startswith("event:"):
+            event = line[6:].strip()
+        elif line.startswith("data:"):
+            data.append(line[5:].lstrip(" "))
+    if data:
+        yield _Event(event, "\n".join(data))
+
+
 st.set_page_config(page_title="Finance Agentic RAG", layout="wide")
 st.title("Finance & Market Analysis – Agentic RAG")
 
@@ -61,8 +89,7 @@ with tab_chat:
             if not resp.ok:
                 st.error(resp.text)
             else:
-                import sseclient
-                for ev in sseclient.SSEClient(resp).events():
+                for ev in _sse_events(resp):
                     data = json.loads(ev.data)
                     if ev.event == "answer":
                         ans_box.markdown(data["content"])
