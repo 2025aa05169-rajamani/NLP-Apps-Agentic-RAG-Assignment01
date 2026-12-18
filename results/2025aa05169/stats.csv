@@ -1,0 +1,17 @@
+metric,key,value
+tool_usage,vector_search,5
+tool_usage,calculator,3
+tool_usage,web_search,3
+tool_usage,decompose_query,2
+latency_ms_by_step_type,thought,111194.6
+latency_ms_by_step_type,action,0.0
+latency_ms_by_step_type,observation,16402.7
+latency_ms_by_step_type,final,0.0
+latency_ms_by_step_type,error,0.0
+wall_seconds_by_test,Q01,27.2
+wall_seconds_by_test,Q02,17.2
+wall_seconds_by_test,Q03,27.6
+wall_seconds_by_test,Q04,9.2
+wall_seconds_by_test,Q05,21.1
+wall_seconds_by_test,Q06,12.9
+wall_seconds_by_test,Q07,20.8

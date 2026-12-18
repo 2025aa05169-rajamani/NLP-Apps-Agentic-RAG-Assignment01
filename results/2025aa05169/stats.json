@@ -1,0 +1,26 @@
+{
+  "bits_id": "2025aa05169",
+  "tests": 7,
+  "tool_usage": {
+    "vector_search": 5,
+    "calculator": 3,
+    "web_search": 3,
+    "decompose_query": 2
+  },
+  "latency_ms_by_step_type": {
+    "thought": 111194.6,
+    "action": 0.0,
+    "observation": 16402.7,
+    "final": 0.0,
+    "error": 0.0
+  },
+  "wall_seconds_by_test": {
+    "Q01": 27.2,
+    "Q02": 17.2,
+    "Q03": 27.6,
+    "Q04": 9.2,
+    "Q05": 21.1,
+    "Q06": 12.9,
+    "Q07": 20.8
+  }
+}

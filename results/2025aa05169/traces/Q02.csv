@@ -1,0 +1,12 @@
+test_id,idx,type,tool,latency_ms,chunk_sources,content
+Q02,0,thought,,3337.2,,The question asks about specific financial data from a company's quarterly report.
+Q02,1,action,vector_search,0.0,,"{""query"": ""Infosys quarterly revenue""}"
+Q02,2,observation,vector_search,265.0,Infosys_Earnings.jpg:None; tcs_earnings.jpg:None; tcs_earnings.jpg:None; Infosys_Earnings.jpg:None,"[Infosys_Earnings.jpg:None] (score=0.79) Infosys IFRS-INR PressRelease Navigateyournext Differentiated Al strategy and a sharp focus on value unlock propels 29%sequential growth in Al revenues RobustQ2 large deal TcV at $5.2 billion with 62%net new; lays solid foundation forfuture growth FY 27 revenue guidance revised to 1%-2% and margin guidance retained at 20%-22% Bengaluru, India - Oct
+[tcs_earnings.jpg:None] (score=0.55) Total non-current liabilities 12,901 12,959 Current liabilities Financi"
+Q02,3,thought,,4603.1,,The question is asking for Infosys' reported revenue for a specific quarter.
+Q02,4,action,web_search,0.0,,"{""query"": ""Infosys quarterly revenue""}"
+Q02,5,observation,web_search,3843.3,,ERROR: web search failed: No results found.
+Q02,6,thought,,5113.6,,Web search returned no results for Infosys quarterly revenue.
+Q02,7,final,,0.0,,"I am unable to find the exact revenue figure for Infosys for a specific quarter using my current tools and resources.
+
+Sources: [Infosys_Earnings.jpg:None] [tcs_earnings.jpg:None]"
