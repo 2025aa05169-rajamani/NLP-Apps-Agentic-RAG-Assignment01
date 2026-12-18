@@ -1,4 +1,5 @@
-# Pre-installed on VM (do not reinstall): torch, numpy, pandas, opencv-python, matplotlib, scikit-learn
+# Install CPU PyTorch first: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# For the exact versions used in the lab, install requirements-lab.txt instead.
 fastapi>=0.110
 uvicorn[standard]>=0.29
 python-multipart

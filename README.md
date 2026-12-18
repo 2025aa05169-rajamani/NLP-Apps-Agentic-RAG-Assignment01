@@ -29,19 +29,29 @@ step-by-step trace side by side.
 
 ## Setup (BITS virtual lab, Python 3.10)
 
+The lab's own Python is 3.9 (too old for this code) and conda's is 3.13 without PyTorch, so create a
+Python 3.10 environment inside ~/workspace (only ~/workspace survives a VM restart):
+
 ```bash
 cd ~/workspace
+
 git clone https://github.com/2025aa05169-rajamani/NLP-Apps-Agentic-RAG-Assignment01.git
+
 cd NLP-Apps-Agentic-RAG-Assignment01
-python3 -m venv ~/workspace/venv --system-site-packages     # reuses the lab's PyTorch
-source ~/workspace/venv/bin/activate
-pip install -r requirements.txt     # or requirements-lab.txt once it exists (pinned versions)
+
+conda create -p ~/workspace/conda-rag -c conda-forge --override-channels python=3.10 -y
+
+conda activate ~/workspace/conda-rag
+
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+pip install -r requirements-lab.txt
 ```
 
 Settings for every new terminal (they keep models, database and traces out of the repo):
 
 ```bash
-source ~/workspace/venv/bin/activate
+conda activate ~/workspace/conda-rag
 cd ~/workspace/NLP-Apps-Agentic-RAG-Assignment01
 export BITS_ID=<your BITS ID>
 export HF_HOME=~/workspace/hf_cache
