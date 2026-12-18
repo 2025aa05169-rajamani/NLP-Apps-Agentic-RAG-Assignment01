@@ -22,5 +22,5 @@ class VectorSearch(Tool):
         fts = [FileType(f) for f in file_types] if file_types else None
         hits = self.store.search(query, k=settings.top_k, file_types=fts)
         low = not hits or hits[0].score < settings.sim_threshold
-        text = "\n".join(f"[{h.source}:{h.page}] (score={h.score:.2f}) {h.text[:350]}" for h in hits)
+        text = "\n".join(f"[{h.source}:{h.page}] (score={h.score:.2f}) {h.text[:settings.obs_chunk_chars]}" for h in hits)
         return ToolResult(output=text or "No results.", chunks=hits, low_confidence=low)

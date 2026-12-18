@@ -34,6 +34,7 @@ class State(TypedDict, total=False):
     last_low: bool     # last vector_search was low confidence
     cites: list        # "[source:page]" strings seen in retrieved chunks
     subqs: list        # sub-questions returned by decompose_query
+    calls: list        # 'tool|args' of every tool call made, to stop repeats
 
 
 def _parse(raw: str) -> dict:
@@ -210,6 +211,9 @@ class AgentRunner:
                 and d.get("action") == "vector_search" and not d.get("forced")):
             d = {"thought": "Low retrieval score; using web fallback.", "action": "web_search",
                  "action_input": {"query": s["question"]}}
+        if d.get("action") and self._call_key(d) in s.get("calls", []):
+            d = {"thought": "Routing rule: this exact tool call was already made; answer from the results so far.",
+                 "final_answer": self._answer_now(s)}
         ms = (time.time() - t0) * 1000
         steps = [("thought", d.get("thought", ""), None, ms)]
         out: State = {"pending": d}
@@ -226,6 +230,19 @@ class AgentRunner:
             steps.append(("action", json.dumps(d.get("action_input", {})), d["action"], 0))
         out["steps"] = steps
         return out
+
+    @staticmethod
+    def _call_key(d: dict) -> str:
+        return f"{d.get('action')}|{json.dumps(d.get('action_input') or {}, sort_keys=True)}"
+
+    def _answer_now(self, s: State) -> str:
+        """Write the final answer from the observations gathered so far."""
+        obs = [m["content"] for m in compact_scratch(s["scratch"], settings.context_budget_chars)
+               if m["content"].startswith(("Observation", "Observation summary"))][-3:]
+        msgs = [{"role": "system", "content": "Answer the question in 1-3 sentences using only the observations. "
+                 "Copy numbers exactly as written and cite sources as [source:page]."},
+                {"role": "user", "content": f"Question: {s['question']}\n\n" + "\n\n".join(obs)}]
+        return self.llm.generate(msgs, max_new_tokens=300).strip() or "No answer could be formed from the results."
 
     def _routing_rules(self, s: State, d: dict) -> dict:
         """Deterministic routing the small model tends to skip (shown in the trace)."""
@@ -288,7 +305,7 @@ class AgentRunner:
             chunks = [chunk for chunk in chunks if chunk.chunk_id not in seen_chunks]
             if len(chunks) != len(res.chunks):
                 obs = "\n".join(
-                    f"[{chunk.source}:{chunk.page}] (score={chunk.score:.2f}) {chunk.text[:350]}"
+                    f"[{chunk.source}:{chunk.page}] (score={chunk.score:.2f}) {chunk.text[:settings.obs_chunk_chars]}"
                     for chunk in chunks
                 ) or "No new results; matching chunks were already seen."
             else:
@@ -305,7 +322,8 @@ class AgentRunner:
         subqs = list(s.get("subqs") or [])
         if d["action"] == "decompose_query" and res.ok:
             subqs = list(res.data.get("sub_questions") or [])
-        return {"scratch": scratch, "iteration": s["iteration"] + 1, "subqs": subqs,
+        calls = list(s.get("calls", [])) + [self._call_key(d)]
+        return {"scratch": scratch, "iteration": s["iteration"] + 1, "subqs": subqs, "calls": calls,
                 "used": list(s.get("used", [])) + [d["action"]],
                 "last_low": bool(res.low_confidence) if d["action"] == "vector_search" else s.get("last_low", False),
                 "cites": cites,
