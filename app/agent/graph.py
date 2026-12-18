@@ -232,6 +232,15 @@ class AgentRunner:
         return out
 
     @staticmethod
+    def _last_number(s: State):
+        obs = next((m["content"] for m in reversed(s.get("scratch", []))
+                    if m["content"].startswith("Observation:")), "")
+        try:
+            return float(obs.split("Observation:", 1)[1].split()[0])
+        except (IndexError, ValueError):
+            return None
+
+    @staticmethod
     def _call_key(d: dict) -> str:
         return f"{d.get('action')}|{json.dumps(d.get('action_input') or {}, sort_keys=True)}"
 
@@ -247,10 +256,16 @@ class AgentRunner:
     def _routing_rules(self, s: State, d: dict) -> dict:
         """Deterministic routing the small model tends to skip (shown in the trace)."""
         used, q = s.get("used", []), s["question"]
+        if d.get("final_answer") and used and set(used) == {"calculator"} and _expression_from_question(q):
+            value = self._last_number(s)
+            if value is not None:
+                unit = "%" if re.search(r"percent|%", q, re.I) else ""
+                return {"thought": "Routing rule: calculation question, answer with the calculator result.",
+                        "final_answer": f"{value:,.2f}{unit} (computed with the calculator tool)."}
         subqs = s.get("subqs") or []
         if subqs and "decompose_query" in used and "vector_search" in self.tools:
             done = used[used.index("decompose_query") + 1:].count("vector_search")
-            if done < len(subqs) and d.get("action") != "vector_search":
+            if done < len(subqs):
                 sq = subqs[done]
                 args = {"query": sq}
                 file_types = _file_type_hints(sq, s.get("file_types"))

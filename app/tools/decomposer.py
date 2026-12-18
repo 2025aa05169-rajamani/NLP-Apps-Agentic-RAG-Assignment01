@@ -51,6 +51,10 @@ class QueryDecomposer(Tool):
         self.llm = llm
 
     def run(self, question: str, **_) -> ToolResult:
+        subs = _rule_split(question)  # "Compare A and B" is split by a fixed rule
+        if subs:
+            return ToolResult(output="\n".join(f"{i+1}. {s}" for i, s in enumerate(subs)),
+                              data={"sub_questions": subs})
         if self.llm is None:
             return ToolResult(ok=False, output="ERROR: query decomposer requires an LLM.")
         msgs = [
