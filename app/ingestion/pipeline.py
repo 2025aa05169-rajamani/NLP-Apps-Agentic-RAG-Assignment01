@@ -40,7 +40,7 @@ def load_file(path: Path) -> list[Chunk]:
         blocks = ocr_blocks(str(path))
         try:
             image_caption = caption(str(path))
-        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+        except Exception as exc:  # any captioning failure: keep the OCR text
             logger.warning("BLIP captioning failed for %s; retaining OCR text: %s", name, exc)
             image_caption = ""
         for block_index, block in enumerate(blocks):

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Run output that must not be committed (each person builds their own)
+data/chroma/
+data/chroma_eval/
+data/traces/
+hf_cache/
+
+# OS
+.DS_Store
+
+# Note: results/ is NOT ignored. Each member commits results/<BITS_ID>/ from the lab.

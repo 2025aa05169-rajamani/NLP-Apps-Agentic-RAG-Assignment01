@@ -106,3 +106,11 @@ with tab_stats:
     if s:
         st.json(s)
         st.bar_chart(pd.Series(s.get("latency_ms_by_step", {})))
+        # Export tool-usage statistics and latency breakdown (brief: exportable trace reports)
+        st.download_button("Export stats (json)", json.dumps(s, indent=2), "stats.json",
+                           mime="application/json")
+        rows = ["metric,key,value"]
+        rows += [f"tool_usage,{k},{v}" for k, v in s.get("tool_usage", {}).items()]
+        rows += [f"latency_ms_by_step,{k},{v:.1f}" for k, v in s.get("latency_ms_by_step", {}).items()]
+        rows += [f"totals,{k},{v}" for k, v in s.items() if isinstance(v, (int, float))]
+        st.download_button("Export stats (csv)", "\n".join(rows), "stats.csv", mime="text/csv")
