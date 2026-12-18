@@ -1,0 +1,103 @@
+{
+  "chroma_dir": "/home/s2025aa05019/workspace/run/chroma",
+  "files": [
+    {
+      "file": "AMZN-Q3-2026-Earnings-Release.pdf",
+      "size_kb": 531,
+      "ok": true,
+      "error": null,
+      "chunks": 32,
+      "by_type": {
+        "pdf_short": 32
+      },
+      "seconds": 48.6
+    },
+    {
+      "file": "Earnings-Presentation-Q3-2026.pdf",
+      "size_kb": 238,
+      "ok": true,
+      "error": null,
+      "chunks": 20,
+      "by_type": {
+        "pdf_long": 20
+      },
+      "seconds": 2.0
+    },
+    {
+      "file": "GOOG-10-Q-Q2-2026.txt",
+      "size_kb": 200,
+      "ok": true,
+      "error": null,
+      "chunks": 166,
+      "by_type": {
+        "txt": 166
+      },
+      "seconds": 5.4
+    },
+    {
+      "file": "GOOG-10-Q-Q3-2026.pdf",
+      "size_kb": 714,
+      "ok": true,
+      "error": null,
+      "chunks": 104,
+      "by_type": {
+        "pdf_long": 104
+      },
+      "seconds": 11.0
+    },
+    {
+      "file": "Infosys_Earnings.jpg",
+      "size_kb": 293,
+      "ok": true,
+      "error": null,
+      "chunks": 3,
+      "by_type": {
+        "image": 3
+      },
+      "seconds": 36.8
+    },
+    {
+      "file": "Meta-09-30-2026-Exhibit-99-1_FINAL.pdf",
+      "size_kb": 183,
+      "ok": true,
+      "error": null,
+      "chunks": 21,
+      "by_type": {
+        "pdf_short": 21
+      },
+      "seconds": 2.7
+    },
+    {
+      "file": "Webslides_Q326.pdf",
+      "size_kb": 140,
+      "ok": true,
+      "error": null,
+      "chunks": 15,
+      "by_type": {
+        "pdf_long": 15
+      },
+      "seconds": 1.8
+    },
+    {
+      "file": "tcs_earnings.jpg",
+      "size_kb": 140,
+      "ok": true,
+      "error": null,
+      "chunks": 2,
+      "by_type": {
+        "image": 2
+      },
+      "seconds": 2.2
+    }
+  ],
+  "skipped_unsupported": [
+    "goog-20260630.html"
+  ],
+  "by_type": {
+    "pdf_short": 53,
+    "pdf_long": 139,
+    "txt": 166,
+    "image": 5
+  },
+  "chunks_added": 363
+}

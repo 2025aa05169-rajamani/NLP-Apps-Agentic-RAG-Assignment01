@@ -1,0 +1,136 @@
+{
+  "test_id": "Q05",
+  "purpose": "Query decomposer",
+  "question": "Compare Amazon's and Meta's Q3 2026 revenue.",
+  "file_types": null,
+  "max_iterations": 6,
+  "expected_tool": "decompose_query",
+  "wall_seconds": 22.3,
+  "steps": [
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 0,
+      "type": "thought",
+      "tool": null,
+      "content": "Routing rule: comparison question, split it into sub-questions first.",
+      "chunks": [],
+      "latency_ms": 5351.574420928955,
+      "ts": 1797580168.7091677
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 1,
+      "type": "action",
+      "tool": "decompose_query",
+      "content": "{\"question\": \"Compare Amazon's and Meta's Q3 2026 revenue.\"}",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797580168.7091901
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 2,
+      "type": "observation",
+      "tool": "decompose_query",
+      "content": "1. Compare Amazon's and Meta's Q3 2026 revenue.",
+      "chunks": [],
+      "latency_ms": 3269.0281867980957,
+      "ts": 1797580171.978955
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 3,
+      "type": "thought",
+      "tool": null,
+      "content": "Routing rule: search the documents for sub-question 1: Compare Amazon's and Meta's Q3 2026 revenue.",
+      "chunks": [],
+      "latency_ms": 4534.348964691162,
+      "ts": 1797580176.5140655
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 4,
+      "type": "action",
+      "tool": "vector_search",
+      "content": "{\"query\": \"Compare Amazon's and Meta's Q3 2026 revenue.\"}",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797580176.5140905
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 5,
+      "type": "observation",
+      "tool": "vector_search",
+      "content": "[Meta-09-30-2026-Exhibit-99-1_FINAL.pdf:1] (score=0.78) Meta Reports Third Quarter 2026 Results\nAnnounces Establishment of New Class C Common Stock\nMENLO PARK, Calif.\n\u2013 October 21, 2026 \u2013 Meta Platforms, Inc.\n(Nasdaq: META) today reported financial results for the\nquarter ended September 30, 2026.\n\"We hit major milestones this quarter toward delivering personal superintelligence for everyone - including\n[AMZN-Q3-2026-Earnings-Release.pdf:1] (score=0.73) equipment, net of proceeds from sales and incentives.\nThis increase primarily reflects investments in artificial intelligence.\nThis compares to free cash flow inflow of $14.8\nbillion for the trailing twelve months ended September 30, 2025.\n\u201cOur AWS investment in functionality and infrastructure is working, with over 39% year-over-year revenue growt\n[AMZN-Q3-2026-Earnings-Release.pdf:12] (score=0.75) AMAZON.COM, INC.\nSupplemental Financial Information and Business Metrics\n(in millions)\n(unaudited)\nY/Y %\nQ2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026 Q3 2026 Change\nSegments\nNorth America Segment:\nNet sales $ 100,068 $ 106,267 $ 127,083 $ 104,143 $ 116,177 $ 112,852 6 %\nNet sales -- Y/Y growth, excluding F/X 11 % 11 % 10 % 12 % 16 % 6 % N/A\nNet sales --\n[AMZN-Q3-2026-Earnings-Release.pdf:4] (score=0.74) from\nforeign exchange rates.\nAdvertising revenue grew 12% year-over-year excluding changes in foreign exchange rates in\nthe third quarter 2026 impacted by timing anomalies primarily related to Prime Day (and a couple other timing\nfactors).\nWe expect year-over-year advertising revenue to grow in the high teens in fourth quarter 2026.\n\u2022 Operating inc",
+      "chunks": [
+        {
+          "chunk_id": "0005fb98d5eb00180bd655b92f8d25bd",
+          "text": "Meta Reports Third Quarter 2026 Results\nAnnounces Establishment of New Class C Common Stock\nMENLO PARK, Calif.\n\u2013 October 21, 2026 \u2013 Meta Platforms, Inc.\n(Nasdaq: META) today reported financial results for the\nquarter ended September 30, 2026.\n\"We hit major milestones this quarter toward delivering personal superintelligence for everyone - including launching Muse and\nMuse Wonder, our first frontier model,\" said Mark Zuckerberg, Meta founder and CEO.\n\"Our investments are paying off, the core\nbusiness is strong, and we're seeing velocity across the board.\"\nThird Quarter 2026 Financial Highlights\nThree Months Ended September 30,\nIn millions, except percentages and per share amounts 2026 2025 % Change\nRevenue $ 64,601 $ 51,242 26 %\nCosts and expenses 51,613 30,707 68 %\nIncome from operations $ 12,988 $ 20,535 (37) %\nOperating margin 20 % 40 %\nProvision for income taxes $ 3,141 $ 18,954 (83) %\nEffective tax rate 24 % 87 %\nNet income $ 9,860 $ 2,709 264 %\nDiluted earnings per share (EPS) $ 3.83 $ 1.05 265 %\nAgreement with U.S.\nState Attorneys General\nIn August 2026, we announced an agreement with 52 attorneys general to resolve litigation related to teen mental health and\nsocial media, which provides for payments of up to approximately $18.59 billion.\nThird quarter 2026 costs and expenses includes\na $9.89 billion charge related to this agreement.\nExcluding this charge, the third quarter 2026:\n\u2022 Income from operations of $12.99 billion would have increased by $9.89 billion to $22.88 billion.\n\u2022 Diluted EPS of $3.83 would have increased by $3.57 to $7.40.",
+          "source": "Meta-09-30-2026-Exhibit-99-1_FINAL.pdf",
+          "file_type": "pdf_short",
+          "page": 1,
+          "extra": {
+            "doc_class": "reference"
+          },
+          "score": 0.7813907577536813
+        },
+        {
+          "chunk_id": "92d0a8e24f235b8f1611b24646667b98",
+          "text": "equipment, net of proceeds from sales and incentives.\nThis increase primarily reflects investments in artificial intelligence.\nThis compares to free cash flow inflow of $14.8\nbillion for the trailing twelve months ended September 30, 2025.\n\u201cOur AWS investment in functionality and infrastructure is working, with over 39% year-over-year revenue growth in Q3\n($184 billion revenue run rate) and projected revenue growth rates of over 40% both in 2027 and in 2028,\u201d said Andy Jassy,\nPresident and CEO, Amazon.\n\u201cOur broader selection and speedier delivery are helping us capture more retail market segment\nshare with improving margins, and our newer businesses, ranging from Grocery to Pharmacy to Amazon Leo to Zoox are\nprogressing encouragingly.\nThere has never been a trillion dollar revenue business, and we may have two of them in the next\n5-10 years.\u201d",
+          "source": "AMZN-Q3-2026-Earnings-Release.pdf",
+          "file_type": "pdf_short",
+          "page": 1,
+          "extra": {
+            "doc_class": "reference"
+          },
+          "score": 0.7330660878674687
+        },
+        {
+          "chunk_id": "79bc3e65941f19d61110c5c819024153",
+          "text": "AMAZON.COM, INC.\nSupplemental Financial Information and Business Metrics\n(in millions)\n(unaudited)\nY/Y %\nQ2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026 Q3 2026 Change\nSegments\nNorth America Segment:\nNet sales $ 100,068 $ 106,267 $ 127,083 $ 104,143 $ 116,177 $ 112,852 6 %\nNet sales -- Y/Y growth, excluding F/X 11 % 11 % 10 % 12 % 16 % 6 % N/A\nNet sales -- TTM $ 404,078 $ 414,808 $ 426,305 $ 437,561 $ 453,670 $ 460,255 11 %\nOperating income $ 7,517 $ 4,789 $ 11,472 $ 8,267 $ 9,123 $ 8,723 82 %\nF/X impact -- favorable (unfavorable) $ (46) $ (53) $ (73) $ (41) $ (6) $ 43 N/A\nOperating income -- Y/Y growth (decline), excluding F/X 49 % (14) % 25 % 42 % 21 % 81 % N/A\nOperating margin -- % of North America net sales 7.5 % 4.5 % 9.0 % 7.9 % 7.9 % 7.7 % N/A\nOperating income -- TTM $ 28,277 $ 27,403 $ 29,619 $ 32,045 $ 33,651 $ 37,585 37 %\nOperating margin -- TTM % of North America net sales 7.0 % 6.6 % 6.9 % 7.3 % 7.4 % 8.2 % N/A\nInternational Segment:\nNet sales $ 36,761 $ 40,896 $ 50,724 $ 39,789 $ 42,197 $ 43,108 5 %\nNet sales -- Y/Y growth, excluding F/X 11 % 10 % 11 % 11 % 15 % 8 % N/A\nNet sales -- TTM $ 149,582 $ 154,590 $ 161,894 $ 168,170 $ 173,606 $ 175,818 14 %\nOperating income $ 1,494 $ 1,199 $ 1,040 $ 1,424 $ 1,717 $ 1,580 32 %\nF/X impact -- favorable (unfavorable) $ 338 $ 302 $ 319 $ 347 $ (43) $ (125) N/A\nOperating income -- Y/Y growth (decline), excluding",
+          "source": "AMZN-Q3-2026-Earnings-Release.pdf",
+          "file_type": "pdf_short",
+          "page": 12,
+          "extra": {
+            "doc_class": "reference"
+          },
+          "score": 0.7499254617565532
+        },
+        {
+          "chunk_id": "521a1f769c4d6beeb7e5f6d4496e5fb0",
+          "text": "from\nforeign exchange rates.\nAdvertising revenue grew 12% year-over-year excluding changes in foreign exchange rates in\nthe third quarter 2026 impacted by timing anomalies primarily related to Prime Day (and a couple other timing\nfactors).\nWe expect year-over-year advertising revenue to grow in the high teens in fourth quarter 2026.\n\u2022 Operating income is expected to be between $28.5 billion and $33.5 billion, compared with $25.0 billion in fourth\nquarter 2025.\n\u2022 We continue to expect 2026 cash capital expenditures to be approximately $220 billion.\n\u2022 This guidance assumes, among other things, no impact from energy derivative contract remeasurements, and that no\nadditional business acquisitions, restructurings, or legal settlements are concluded.\nConference Call Information\nA conference call will be webcast live today at 2:00 p.m.\nPT/5:00 p.m.\nET, and will be available for at least three months at\namazon.com/ir.\nThis call will contain forward-looking statements and other material information regarding the Company\u2019s\nfinancial and operating results.\nForward-Looking Statements\nThese forward-looking statements are inherently difficult to predict.",
+          "source": "AMZN-Q3-2026-Earnings-Release.pdf",
+          "file_type": "pdf_short",
+          "page": 4,
+          "extra": {
+            "doc_class": "reference"
+          },
+          "score": 0.7366760689531122
+        }
+      ],
+      "latency_ms": 226.7756462097168,
+      "ts": 1797580176.7415242
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 6,
+      "type": "thought",
+      "tool": null,
+      "content": "The document provides detailed information about Amazon's Q3 2026 earnings release. However, there seems to be no direct comparison between Amazon's and Meta's Q3 2026 revenues.",
+      "chunks": [],
+      "latency_ms": 8928.284645080566,
+      "ts": 1797580185.6705256
+    },
+    {
+      "trace_id": "2025aa05019-Q05",
+      "idx": 7,
+      "type": "final",
+      "tool": null,
+      "content": "Unfortunately, the provided documents do not contain a direct comparison of Amazon's and Meta's Q3 2026 revenues. Further research may be needed to find such a comparison.\n\nSources: [Meta-09-30-2026-Exhibit-99-1_FINAL.pdf:1] [AMZN-Q3-2026-Earnings-Release.pdf:1] [AMZN-Q3-2026-Earnings-Release.pdf:12] [AMZN-Q3-2026-Earnings-Release.pdf:4]",
+      "chunks": [],
+      "latency_ms": 0.0,
+      "ts": 1797580185.6705806
+    }
+  ]
+}

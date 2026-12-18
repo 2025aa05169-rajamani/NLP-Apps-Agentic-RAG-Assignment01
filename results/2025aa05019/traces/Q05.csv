@@ -1,0 +1,18 @@
+test_id,idx,type,tool,latency_ms,chunk_sources,content
+Q05,0,thought,,5351.6,,"Routing rule: comparison question, split it into sub-questions first."
+Q05,1,action,decompose_query,0.0,,"{""question"": ""Compare Amazon's and Meta's Q3 2026 revenue.""}"
+Q05,2,observation,decompose_query,3269.0,,1. Compare Amazon's and Meta's Q3 2026 revenue.
+Q05,3,thought,,4534.3,,Routing rule: search the documents for sub-question 1: Compare Amazon's and Meta's Q3 2026 revenue.
+Q05,4,action,vector_search,0.0,,"{""query"": ""Compare Amazon's and Meta's Q3 2026 revenue.""}"
+Q05,5,observation,vector_search,226.8,Meta-09-30-2026-Exhibit-99-1_FINAL.pdf:1; AMZN-Q3-2026-Earnings-Release.pdf:1; AMZN-Q3-2026-Earnings-Release.pdf:12; AMZN-Q3-2026-Earnings-Release.pdf:4,"[Meta-09-30-2026-Exhibit-99-1_FINAL.pdf:1] (score=0.78) Meta Reports Third Quarter 2026 Results
+Announces Establishment of New Class C Common Stock
+MENLO PARK, Calif.
+– October 21, 2026 – Meta Platforms, Inc.
+(Nasdaq: META) today reported financial results for the
+quarter ended September 30, 2026.
+""We hit major milestones this quarter toward delivering personal superintelligence for everyone - including
+[AMZN-Q3-2026-Earnings-Release.pdf:1] (score=0.73) equipment, net of proceeds from sales and "
+Q05,6,thought,,8928.3,,"The document provides detailed information about Amazon's Q3 2026 earnings release. However, there seems to be no direct comparison between Amazon's and Meta's Q3 2026 revenues."
+Q05,7,final,,0.0,,"Unfortunately, the provided documents do not contain a direct comparison of Amazon's and Meta's Q3 2026 revenues. Further research may be needed to find such a comparison.
+
+Sources: [Meta-09-30-2026-Exhibit-99-1_FINAL.pdf:1] [AMZN-Q3-2026-Earnings-Release.pdf:1] [AMZN-Q3-2026-Earnings-Release.pdf:12] [AMZN-Q3-2026-Earnings-Release.pdf:4]"
