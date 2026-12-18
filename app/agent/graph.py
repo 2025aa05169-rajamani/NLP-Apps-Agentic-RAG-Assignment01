@@ -16,7 +16,9 @@ Tools:
 {tools}
 Format: {{"thought": str, "action": tool_name, "action_input": {{...}}}}
 or, when done: {{"thought": str, "final_answer": str}} citing sources as [source:page].
-Rules: prefer local documents; use calculator for any math; web_search only if local docs are insufficient."""
+Rules: prefer local documents; use calculator for any math; web_search only if local docs are insufficient.
+For a question that compares two or more companies or periods, call decompose_query first.
+For the latest or today's prices or news, use web_search: the local documents are quarterly reports."""
 
 
 class State(TypedDict, total=False):
@@ -45,6 +47,8 @@ def _parse(raw: str) -> dict:
 
 _EXPRESSION_RE = re.compile(r"(?<![\w.])[\d,.\s()+\-*/%]{3,}(?![\w.])")
 _TIME_SENSITIVE_RE = re.compile(r"\b(latest|today|currently|current|most recent|right now)\b", re.I)
+_COMPARE_RE = re.compile(r"\b(compare|comparison|versus|vs\.?|both|each)\b", re.I)
+_LIVE_RE = re.compile(r"\b(latest|today|right now|share price|stock price)\b", re.I)
 _COMPOUND_RE = re.compile(
     r"\b(compare|comparison|versus|vs\.?|both|each|and|as well as)\b|[?].*[?]|;",
     re.I,
@@ -200,6 +204,7 @@ class AgentRunner:
             msgs = msgs + [{"role": "user", "content": "Invalid. Reply with ONLY valid JSON in the required format."}]
         if not valid:
             d = heuristic_route(s, self.tools) or d
+        d = self._routing_rules(s, d)
         # A low-confidence local search should not be repeated when web search is available.
         if (s.get("last_low") and "web_search" not in s.get("used", []) and "web_search" in self.tools
                 and d.get("action") == "vector_search"):
@@ -222,6 +227,18 @@ class AgentRunner:
         out["steps"] = steps
         return out
 
+    def _routing_rules(self, s: State, d: dict) -> dict:
+        """Deterministic routing the small model tends to skip (shown in the trace)."""
+        used, q = s.get("used", []), s["question"]
+        if not used and _COMPARE_RE.search(q) and "decompose_query" in self.tools:
+            return {"thought": "Routing rule: comparison question, split it into sub-questions first.",
+                    "action": "decompose_query", "action_input": {"question": q}}
+        if (_LIVE_RE.search(q) and "web_search" in self.tools and "web_search" not in used
+                and d.get("action") != "web_search"):
+            return {"thought": "Routing rule: asks for live data; local reports are quarterly, so search the web.",
+                    "action": "web_search", "action_input": {"query": q}}
+        return d
+
     def _call_tool(self, name: str, args: dict):
         """Run a tool with a per-tool timeout."""
         from concurrent.futures import ThreadPoolExecutor, TimeoutError as FTimeout
@@ -238,7 +255,7 @@ class AgentRunner:
         d = s["pending"]
         t0 = time.time()
         args = dict(d.get("action_input") or {})
-        if d["action"] == "vector_search" and s.get("file_types") and "file_types" not in args:
+        if d["action"] == "vector_search" and s.get("file_types"):  # the user's filter always wins
             args["file_types"] = s["file_types"]
         try:
             res = self._call_tool(d["action"], args)
