@@ -17,8 +17,7 @@ Tools:
 Format: {{"thought": str, "action": tool_name, "action_input": {{...}}}}
 or, when done: {{"thought": str, "final_answer": str}} citing sources as [source:page].
 Rules: prefer local documents; use calculator for any math; web_search only if local docs are insufficient.
-For a question that compares two or more companies or periods, call decompose_query first.
-For the latest or today's prices or news, use web_search: the local documents are quarterly reports."""
+For a question that compares two or more companies or periods, call decompose_query first."""
 
 
 class State(TypedDict, total=False):
@@ -237,6 +236,14 @@ class AgentRunner:
                 and d.get("action") != "web_search"):
             return {"thought": "Routing rule: asks for live data; local reports are quarterly, so search the web.",
                     "action": "web_search", "action_input": {"query": q}}
+        if (d.get("action") == "web_search" and "vector_search" not in used
+                and not _LIVE_RE.search(q) and "vector_search" in self.tools):
+            args = {"query": q}
+            file_types = _file_type_hints(q, s.get("file_types"))
+            if file_types:
+                args["file_types"] = file_types
+            return {"thought": "Routing rule: search the local documents before the web.",
+                    "action": "vector_search", "action_input": args}
         return d
 
     def _call_tool(self, name: str, args: dict):
